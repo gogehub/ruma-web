@@ -110,7 +110,9 @@ try{
         for (var k in p.boton) add.dataset[k] = p.boton[k];
         add.addEventListener("click", function (e) {
           e.preventDefault();
-          if (typeof add_to_cart === "function" && typeof createProductObjectFromButton === "function") {
+          if (add.dataset.hasVariants === "1" && typeof VariantModal !== "undefined") {
+            VariantModal.open(add.dataset.productId, false, add); // selector de variantes nativo de Mernet
+          } else if (typeof add_to_cart === "function" && typeof createProductObjectFromButton === "function") {
             add_to_cart(add, createProductObjectFromButton(add));
           } else { location.href = p.url; }
         });
