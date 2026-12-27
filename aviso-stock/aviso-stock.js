@@ -1,0 +1,2 @@
+/* Aviso de stock: en productos sin stock, arma el link de WhatsApp (11-7347-0617) con el nombre del producto, la variante elegida y el link. */
+setInterval(()=>{var D=document,q=s=>D.querySelector(s),t=q(".rx-sh .t"),p=q("p.fw-bold"),w=q(".whatsapp"),v=[...D.querySelectorAll(".variant-option.selected")].map(b=>b.innerText.trim()).join(", ");p&&t&&(p.dataset.l=t.textContent);w&&(w.href="//wa.me/5491173470617?text="+encodeURIComponent("Hola! Quiero que me avisen cuando haya stock de "+D.title.split(" |")[0]+(v?" ("+v+")":"")+" "+location.href))},999)

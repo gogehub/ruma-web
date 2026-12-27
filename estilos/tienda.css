@@ -1,0 +1,309 @@
+/* RESPALDO del CSS de la tienda.
+   La tienda NO carga este archivo: el CSS vive en Mernet > Diseño > Edición avanzada de CSS (así la página no parpadea al abrir).
+   Cada vez que se cambie el CSS en Mernet, actualizar esta copia. */
+/* Terminaciones cuadradas - identidad RUMA */
+*, *::before, *::after { border-radius: 0 !important; }
+
+/* RUMA: movimiento estilo Ganga (zoom en banners, zoom al pasar el mouse, secciones que aparecen al bajar) */
+@keyframes rmZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes rmUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.section-banner-carousel .carousel-item{overflow:hidden}
+.section-banner-carousel .carousel-item.active img{animation:rmZoom 7s ease-out both}
+.gallery-cell__media,.product-img-wrap{overflow:hidden}
+.gallery-cell__media img,.product-img-main{transition:transform .8s ease}
+.gallery-cell:hover .gallery-cell__media img,.card:hover .product-img-main{transform:scale(1.06)}
+.gallery-cell__caption-inner>*{transition:transform .4s ease}
+.gallery-cell:hover .gallery-cell__caption-inner>*{transform:translateY(-6px)}
+@supports (animation-timeline:view()){
+.gallery-cell,.section-featured-products .card,.section-offers .card,.image-text__media,.image-text__body,.rt-band{animation:rmUp linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+@media (prefers-reduced-motion:reduce){
+.section-banner-ca     rousel .carousel-item.active img,.gallery-cell,.card,.image-text__media,.image-text__body,.rt-band{animation:none!important}
+.gallery-cell__media img,.product-img-main,.gallery-cell__caption-inner>*{transition:none!important}
+}
+
+/* RUMA: conteo de entrega */
+.rt{font-family:Montserrat,sans-serif;color:#193566}
+.rt-box{background:#fff;border:1px solid #dfe4ee;border-left:4px solid #228E2A;padding:10px 12px;margin:12px 0;font-size:14px}
+.rt b{font-weight:800}.rt-t{color:#FAB900}.rt-box .rt-t{color:#D62222}
+.rt form{display:inline-flex;gap:6px}
+.rt input{width:140px;padding:5px 8px;border:1px solid #c5cddb;font:inherit;color:#193566}
+.rt button{border:0;padding:5px 10px;background:#D62222;color:#fff;font:inherit;font-weight:700}
+.rt a{color:inherit;text-decoration:underline;cursor:pointer;font-size:12px}.rt small{opacity:.8}
+/* RUMA: carrito */
+.rf{display:flex;gap:12px;align-items:center;background:#F4F4F4;padding:12px 14px;margin:0 0 12px;font-family:Montserrat,sans-serif;color:#193566}
+.rf>i{font-size:28px;color:#228E2A}.rf>div{flex:1}.rf p{margin:0 0 6px;font-size:14px}.rf small{display:block;margin-top:6px;font-size:12px;color:#5a667d}
+.rf-ok{color:#228E2A;font-weight:800}
+.rf-bar{height:8px;background:#dfe4ee;overflow:hidden}.rf-bar i{display:block;height:100%;background:#228E2A;transition:width .5s}
+.rw{margin:12px 0;font-family:Montserrat,sans-serif;color:#193566}
+.rw label{display:flex;gap:12px;align-items:center;border:1px solid #dfe4ee;padding:12px 14px;cursor:pointer;margin:0}
+.rw label>i{font-size:26px;color:#193566}.rw span{flex:1;display:flex;flex-direction:column}.rw small{color:#5a667d;font-size:12px}
+.rw em{font-style:normal;font-weight:800;white-space:nowrap}
+.rw input{appearance:none;-webkit-appearance:none;width:44px;height:24px;background:#c5cddb;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.rw input:before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;transition:left .2s}
+.rw input:checked{background:#228E2A}.rw input:checked:before{left:23px}
+.rw-row .numeric-up-down,.rw-row .cart-quantity-mobile{display:none!important}
+.rp{display:flex;flex-direction:column;gap:10px;margin:12px 0 18px;font-family:Montserrat,sans-serif}
+.rp button{border:0;padding:16px 12px;font-weight:800;font-size:17px;color:#fff;background:#193566;letter-spacing:.01em}
+.rp button[data-p=t]{background:#228E2A}.rp button:hover{filter:brightness(1.1)}
+.rp p{margin:0;text-align:center;font-size:12px;color:#5a667d}.rp p i{margin:0 3px 0 10px;font-size:15px;color:#193566}
+/* RUMA: bloques de video */
+.rv{position:relative;width:100%;padding-top:125%;overflow:hidden;background:#193566}
+.rv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+
+/* RUMA: ajustes 22/10 (sin impuestos oculto, botones redondeados, botones de pago) */
+#detallePrecioSinImpuestos,.row:has(#tooltipImpuestos),.row:has(#spanTotalSinImpuestos){display:none!important}
+.btn,.rp button,.rt button,.rt input{border-radius:8px!important}
+.rp button[data-p=t]{background:#D62222}
+.rp button small{display:block;font-size:13px;font-weight:600;letter-spacing:0;opacity:.92;margin-top:3px}
+.rp+.row #btnContinueShopping{display:none!important}
+/* reserva el lugar del bloque de envio gratis mientras carga (sin saltos) */
+.rf{min-height:83px;box-sizing:border-box}
+main #cartContentContainer:has([id^=productRow_]):not(:has(.rf))::before{content:"";display:block;height:83px;margin-bottom:12px;background:#F4F4F4}
+
+/* RUMA: Garantia Extendida 24 meses (tarjeta con boton y aviso antes de pagar) */
+.rw{display:flex;gap:12px;align-items:center;border:2px solid #193566;background:#fff;padding:12px 14px;margin:12px 0;font-family:Montserrat,sans-serif;color:#193566;transition:background .3s}
+.rw>i{font-size:30px}
+.rw>div{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.rw b{font-weight:800;font-size:15px}
+.rw small{font-size:12px;color:#5a667d}
+.rw small::before{content:"Si falla, te lo cambiamos sin complicaciones. Cubre todo tu pedido."}
+.rw em{font-style:normal;font-weight:700;font-size:13px;margin-top:2px}
+.rw button{border:0;background:#193566;color:#fff;font-weight:800;padding:10px 18px;white-space:nowrap;border-radius:8px!important}
+.rw.on{border-color:#228E2A}.rw.on>i{color:#228E2A}
+.rw.on button{background:#fff;color:#228E2A;box-shadow:inset 0 0 0 2px #228E2A}
+.rw.ask{border-color:#FAB900;background:#FFF8E1;animation:rwAsk .35s 2}
+.rw.ask>div::after{content:"Tu pedido va sin garantía. Agregala, o tocá de nuevo el botón de pago para seguir.";font-size:12px;font-weight:700;color:#8a6200;margin-top:4px}
+@keyframes rwAsk{50%{transform:scale(1.02)}}
+.rp [data-p=m] small::before{content:"Hasta 6 cuotas sin interés"}
+@media(max-width:575px){.rw{flex-wrap:wrap}.rw button{width:100%}}
+.rw{padding:14px 16px}.rw>i{font-size:36px}.rw b{font-size:17px;font-weight:700}.rw small{font-size:13px}.rw em{font-size:14px}.rw button{font-size:15px;padding:12px 22px}
+
+/* RUMA: preguntas frecuentes (desplegables) */
+main .container:has(>details){max-width:860px}
+main h2:has(+details){font-size:20px;font-weight:700;color:#193566;margin:32px 0 12px}
+.rq-intro{font-size:15px;color:#3d4a63;margin:8px 0 8px}
+main details{border:1px solid #dfe4ee;border-radius:8px!important;margin:0 0 8px;background:#fff;transition:border-color .2s}
+main details[open]{border-color:#193566}
+main details summary{list-style:none;cursor:pointer;padding:14px 48px 14px 16px;font-weight:500;font-size:15px;color:#193566;position:relative}
+main details summary::-webkit-details-marker{display:none}
+main details summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;color:#D62222}
+main details[open] summary::after{content:"\2013"}
+main details summary:focus-visible{outline:2px solid #193566;outline-offset:2px}
+main details p{margin:0;padding:0 16px 16px;color:#333;line-height:1.6;font-size:15px}
+
+/* RUMA: preguntas frecuentes - WhatsApp y quienes somos */
+main .container:has(>.rq-story){max-width:860px}
+main h2:has(+.rq-story){font-size:20px;font-weight:700;color:#193566;margin:28px 0 12px}
+.rq-cta{margin:6px 0 4px}
+.rq-wa{display:inline-flex;align-items:center;gap:8px;background:#228E2A;color:#fff!important;font-weight:700;font-size:15px;padding:12px 22px;border-radius:8px!important;text-decoration:none!important}
+.rq-wa::before{content:"\F618";font-family:bootstrap-icons;font-size:18px;line-height:1}
+.rq-wa:hover{filter:brightness(1.08)}
+.rq-story{font-size:16px;line-height:1.65;color:#2b3448;background:#F4F4F4;padding:16px 18px;border-left:4px solid #193566;border-radius:8px!important;margin:0}
+main details p a{color:#228E2A;font-weight:600;text-decoration:underline}
+
+/* RUMA: ajustes mobile */
+.rp [data-p=m] small::before{content:"Hasta 6 cuotas sin interés con todas las tarjetas bancarias"}
+@media (max-width:767.98px){
+.section-banner-carousel .carousel-control-prev,.section-banner-carousel .carousel-control-next{display:none}
+.gallery-cell__caption--inside{display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;padding:10px!important;background:linear-gradient(to top,rgba(12,26,52,.95) 0%,rgba(12,26,52,.75) 42%,rgba(12,26,52,0) 68%)!important}
+.gallery-cell__caption-inner{width:100%;text-align:left!important;transform:none!important}
+.gallery-cell__title{font-size:15px!important;line-height:1.2!important;margin:0 0 8px!important;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.gallery-cell__btn{font-size:12px!important;padding:6px 12px!important;white-space:nowrap}
+.section-image-text.py-5{padding-top:20px!important;padding-bottom:20px!important}
+.image-text__media{order:-1}
+.image-text__body{padding-top:14px}
+.product-swiper-mobile .swiper-slide{background:#fff}
+.product-swiper-mobile .swiper-slide img,.product-swiper-mobile .swiper-slide video{max-height:58vh;width:auto!important;max-width:100%;object-fit:contain}
+.rp button{font-size:15px;padding:14px 10px}
+}
+
+/* RUMA: sin Instagram flotante; WhatsApp oculto con el carrito abierto */
+.chat_buttons a.instagram,.chat_buttons a.whatsapp{display:none!important}
+body:has(.offcanvas.show) .chat_buttons{display:none}
+
+/* RUMA: pie sin mail, contacto por WhatsApp */
+.datos-contacto .datos li:has(.bi-envelope-fill){display:none}
+
+/* RUMA: tarjetas solo imagen (el texto va en la foto) */
+.section-image-gallery .gallery-cell{position:relative}
+.section-image-gallery .gallery-cell__caption--inside{background:none!important;padding:0!important}
+.section-image-gallery .gallery-cell__caption-inner{position:static!important;transform:none!important}
+.section-image-gallery .gallery-cell__title{display:none!important}
+.section-image-gallery .gallery-cell__btn{position:absolute!important;inset:0;z-index:2;opacity:0;font-size:0!important;padding:0!important;border:0!important;background:transparent!important}
+/* RUMA: ficha de producto (rx) */
+.rx{max-width:860px;font-size:15px;line-height:1.55;color:#1f2937}
+.rx-ben{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 22px}
+.rx-ben div{background:#f3f6fb;border-radius:12px;padding:14px 10px;text-align:center}
+.rx-ben i{display:block;font-size:24px;color:#193566;margin-bottom:6px}
+.rx-ben b{display:block;font-size:14px;color:#193566}
+.rx-ben span{display:block;font-size:12px;color:#6b7280}
+.rx-h{font-size:18px!important;font-weight:700!important;color:#193566!important;margin:26px 0 10px!important}
+.rx-ok{list-style:none;padding:0!important;margin:0}
+.rx-ok li{position:relative;padding:6px 0 6px 28px}
+.rx-ok li:before{content:"\2713";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:#16a34a;color:#fff;font-size:12px;font-weight:700;text-align:center;line-height:20px}
+.rx-tags{display:flex;flex-wrap:wrap;gap:8px}
+.rx-tags span{border:1px solid #c7d2e3;border-radius:999px;padding:5px 12px;font-size:13px;color:#193566;background:#fff}
+.rx-tab{width:100%;border-collapse:collapse;font-size:14px;margin:0}
+.rx-tab th{background:#193566;color:#fff;padding:9px;text-align:center}
+.rx-tab td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:center}
+.rx-tab td:first-child{font-weight:600;text-align:left;color:#374151}
+.rx-spec td{text-align:left}
+.rx-spec tr:nth-child(odd) td{background:#f8fafc}
+.rx-box{padding-left:20px}
+.rx-faq{border:1px solid #e5e7eb;border-radius:10px;margin:0 0 8px;background:#fff}
+.rx-faq summary{cursor:pointer;padding:12px 40px 12px 14px;font-weight:600;list-style:none;position:relative}
+.rx-faq summary::-webkit-details-marker{display:none}
+.rx-faq summary:after{content:"+";position:absolute;right:16px;top:8px;font-size:20px;color:#193566}
+.rx-faq[open] summary:after{content:"\2212"}
+.rx-faq p{padding:0 14px 12px;margin:0;color:#4b5563}
+@media(max-width:640px){.rx-ben{grid-template-columns:repeat(2,1fr)}.rx-tab{font-size:13px}.rx-tab td,.rx-tab th{padding:7px 5px}}
+
+
+/* RUMA: cantidad editable escribiendo el numero */
+.quantity-stepper-input{pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important;cursor:text!important;min-width:56px;text-align:center}
+
+/* RUMA: sin boton Hablar con un vendedor */
+.institutional-message__btn[href*="wa.me"]{display:none!important}
+
+/* RUMA: sin seccion comercios/distribuidores */
+.section-institutional-message:has(.institutional-message__btn[href*="wa.me"]){display:none!important}
+
+/* RUMA: popup Cyber Ruma */
+.swal2-popup:has(.swal2-html-container img){width:min(440px,92vw)!important;padding:0!important;overflow:hidden;border-radius:14px;position:relative;background:#0d1e3e}
+.swal2-popup:has(.swal2-html-container img) .swal2-title{display:none!important}
+.swal2-popup:has(.swal2-html-container img) .swal2-html-container{margin:0!important;padding:0!important}
+.swal2-html-container img{display:block;width:100%!important;max-width:none!important;height:auto;max-height:none!important;margin:0!important}
+.swal2-popup:has(.swal2-html-container img) .swal2-html-container p{display:none}
+.swal2-popup:has(.swal2-html-container img) .swal2-html-container p:has(.rk){display:block;position:absolute;left:18px;right:18px;bottom:104px;background:#fff;border-radius:12px;padding:12px 10px;color:#193566;font-size:14px;line-height:1.35}
+.swal2-popup:has(.swal2-html-container img) .swal2-actions{position:absolute;left:0;right:0;bottom:42px;margin:0!important}
+.swal2-popup:has(.swal2-html-container img) .swal2-close{position:absolute;top:8px;right:8px;z-index:3;color:#fff;font-size:34px}
+.swal2-popup .swal2-confirm{background:#D62222!important;font-family:Montserrat,sans-serif;font-weight:700;font-size:17px;padding:12px 28px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
+.swal2-html-container .rk{display:block;margin:6px auto;max-width:240px;padding:6px;border:2px dashed #D62222;border-radius:10px;color:#D62222;font-size:36px;font-weight:900;letter-spacing:5px}
+
+/* RUMA: checkout (envio recomendado y precios por medio de pago) */
+#shipping_method_options .row>div:has([data-method^=CUSTOM]){order:-1}
+[data-method^=CUSTOM]{border:2px solid #228E2A!important;position:relative;overflow:visible}
+[data-method^=CUSTOM]::before{content:"RECOMENDADO";position:absolute;top:-10px;left:12px;z-index:2;background:#228E2A;color:#fff;font:700 10px Montserrat,sans-serif;letter-spacing:1px;padding:2px 8px;border-radius:4px}
+[data-method^=CUSTOM] .text-success{font-size:1.15em;background:#e7f6ea;padding:2px 10px;border-radius:6px}
+[data-method=bank]{border:2px solid #228E2A!important}
+[data-method] .rt{display:block;color:#228E2A;font-size:.95em;margin-top:2px}
+[data-method=mp] .ms-3::after{content:"Hasta 6 cuotas sin inter\00E9s con todas las tarjetas bancarias";display:block;font-size:.85em;color:#5b6475;margin-top:2px}
+
+/* RUMA: en celular, en iluminación la foto principal del listado es la segunda (encendida); herramientas quedan con fondo blanco */
+@media (hover: none), (max-width: 767px){:is(.card:has(a[href*="/producto/aplique"]),.card:has(a[href*="/producto/baliza"]),.card:has(a[href*="/producto/barral"]),.card:has(a[href*="/producto/campana"]),.card:has(a[href*="/producto/dicroica"]),.card:has(a[href*="/producto/driver"]),.card:has(a[href*="/producto/farola"]),.card:has(a[href*="/producto/guirnalda"]),.card:has(a[href*="/producto/lampara"]),.card:has(a[href*="/producto/luz"]),.card:has(a[href*="/producto/panel"]),.card:has(a[href*="/producto/plafon"]),.card:has(a[href*="/producto/reflector"]),.card:has(a[href*="/producto/spot"]),.card:has(a[href*="/producto/tira"]),.card:has(a[href*="/producto/tortuga"]),.card:has(a[href*="/producto/tubo"]),.card:has(a[href*="/producto/velador"]),.card:has(a[href*="/producto/zocalo"]),.card:has(a[href*="/producto/liston"]),.card:has(a[href*="/producto/luminaria"]),.card:has(a[href*="/producto/portalamparas"])) .product-img-wrap.img-hover-second .product-img-hover{opacity:1}}
+
+/* RUMA: un solo encabezado fijo (con menú y buscador) */
+.scroll-header{display:none!important}
+/* RUMA: encabezado y menú de categorías fijos al bajar (rx-menu-fijo) */
+header.container-fluid{position:sticky!important;top:0;z-index:1030;background:#fff}
+nav.navbar--below{position:sticky!important;top:92px;z-index:1029;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+/* RUMA: selector de color sin tapar la primera letra */
+.variant-option:has(.color-swatch){padding-left:30px!important}
+
+/* RUMA: fotos de apliques espejadas en el listado (la luminaria no queda bajo el corazón y el +) */
+.card:has(a[href*="/producto/aplique"]) .product-img-wrap img{transform:scaleX(-1)!important}
+.card:has(a[href*="/producto/aplique"]):hover .product-img-main{transform:scaleX(-1) scale(1.06)!important}
+
+/*TRANSF-INI*/body.checkout-simple a.btn-success[href*="coordinar"]{font-size:0!important;padding:12px 18px}body.checkout-simple a.btn-success[href*="coordinar"] i{font-size:18px}body.checkout-simple a.btn-success[href*="coordinar"]::after{content:"Enviar comprobante por WhatsApp";font-size:16px;font-weight:700}body.checkout-simple .col-md-7:has(a[href*="coordinar"])::after{content:"¿Querés agilizar la confirmación de tu pago? Envianos el comprobante por WhatsApp y lo verificamos a la brevedad.";display:block;margin-top:10px;font-size:13px;color:#5a667d;line-height:1.4}@media(max-width:767px){body.checkout-simple img[src*="payment_bank"]{max-width:72px}body.checkout-simple .row.py-5:has(img[src*="payment_bank"]){padding-top:8px!important;padding-bottom:8px!important}body.checkout-simple .col-md-7:has(a[href*="coordinar"]){margin-top:8px!important}}/*TRANSF-FIN*/
+
+/* === Selector de packs estilo tarjetas (RUMA) v4 === */
+#variantSelectors .variant-options[data-property-type="1"] .variant-option[data-value="Negro"]{order:-1}
+[data-selected-label="626"]{display:none}
+.variant-options:has(.variant-option[data-value^="Pack"]){position:relative;flex-direction:column!important;flex-wrap:nowrap!important;gap:18px!important;margin-top:8px}
+.variant-options:has(.variant-option[data-value^="Pack"]) .variant-option{position:relative!important;display:flex!important;align-items:center;flex-wrap:wrap;gap:8px 12px;width:100%!important;min-height:84px;text-align:left!important;padding:18px 20px 18px 64px!important;border:2px solid #cfd3d8!important;background-color:#fff!important;color:#111!important;font-size:0!important;line-height:1.2!important;box-shadow:none!important;opacity:1!important;text-decoration:none!important;transition:transform .15s ease,box-shadow .15s ease;
+ background-image:radial-gradient(circle at 32px 50%,#fff 0 9px,#8a9099 10px 12px,transparent 13px)!important;background-repeat:no-repeat!important}
+.variant-options:has(.variant-option[data-value^="Pack"]) .variant-option:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)!important}
+.variant-options:has(.variant-option[data-value^="Pack"]) .variant-option.selected{border:3px solid #111!important;box-shadow:0 6px 18px rgba(0,0,0,.12)!important;
+ background-image:radial-gradient(circle at 32px 50%,#111 0 6px,#fff 7px 9px,#111 10px 12px,transparent 13px)!important}
+/* Tarjeta del pack: la oportunidad */
+.variant-options:has(.variant-option[data-value^="Pack"]) .variant-option[data-value^="Pack"]{min-height:96px;border:3px solid #d62222!important;background-color:#fff3f3!important;
+ background-image:radial-gradient(circle at 32px 50%,#fff 0 9px,#d62222 10px 12px,transparent 13px)!important}
+.variant-options:has(.variant-option[data-value^="Pack"]) .variant-option[data-value^="Pack"].selected{border:3px solid #d62222!important;background-color:#ffe6e6!important;box-shadow:0 8px 22px rgba(214,34,34,.28)!important;
+ background-image:radial-gradient(circle at 32px 50%,#d62222 0 6px,#fff 7px 9px,#d62222 10px 12px,transparent 13px)!important}
+/* Títulos */
+.variant-options:has(.variant-option[data-value^="Pack"]) .variant-option::before{content:attr(data-value);font-size:20px;font-weight:800;color:#111;letter-spacing:-.01em}
+.variant-options:has(.variant-option[data-value^="Pack"]) .variant-option[data-value^="Pack"]::before{font-size:21px!important}
+#variantSelectors .variant-options .variant-option[data-value="x1"]::before{content:"1 unidad"}
+#variantSelectors .variant-options .variant-option[data-value="Pack x2"]::before{content:"Pack 2 unidades"}
+#variantSelectors .variant-options .variant-option[data-value="Pack x4"]::before{content:"Pack 4 unidades"}
+#variantSelectors[data-variants*="V-168"] .variant-option[data-value="x1"]::before{content:"1 velador + lámpara LED"}
+#variantSelectors[data-variants*="V-168"] .variant-option[data-value="Pack x2"]::before{content:"2 veladores + 2 lámparas LED"}
+#variantSelectors[data-variants*="L-174"] .variant-option[data-value="x1"]::before{content:"1 lámpara Palau + lámpara LED"}
+#variantSelectors[data-variants*="L-174"] .variant-option[data-value="Pack x2"]::before{content:"2 lámparas Palau + 2 lámparas LED"}
+/* Bajada de la unidad */
+.variant-options:has(.variant-option[data-value^="Pack"]) .variant-option[data-value="x1"]::after{content:"Precio por unidad";font-size:13px;font-weight:600;color:#5b616a;background:#f1f3f5;padding:5px 10px}
+/* Sello de ahorro en el pack */
+.variant-options:has(.variant-option[data-value^="Pack"]) .variant-option[data-value^="Pack"]::after{content:"Pagás menos por unidad";font-size:13px;font-weight:800;background:#d62222;color:#fff;padding:6px 11px;letter-spacing:.02em}
+#variantSelectors[data-variants*="L-174"] .variant-option[data-value="Pack x2"]::after,#variantSelectors[data-variants*="ST64_"] .variant-option[data-value="Pack x2"]::after{content:"10% OFF EXTRA"}
+#variantSelectors[data-variants*="V-168"][data-variants*="792"] .variant-option[data-value="Pack x2"]::after{content:"9% OFF EXTRA"}
+/* Etiqueta superior del pack */
+.variant-options:has(.variant-option[data-value^="Pack"])::after{content:"★ MÁS ELEGIDO";position:absolute;right:18px;bottom:83px;background:#d62222;color:#fff;font-size:12px;font-weight:800;letter-spacing:.05em;padding:5px 12px;line-height:1.2;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#variantSelectors[data-variants*="792"] .variant-options:has(.variant-option[data-value^="Pack"])::after{content:"🚚 ENVÍO GRATIS AMBA · MÁS ELEGIDO";background:#228E2A}
+
+
+/* === Selector de color en círculos, primero (RUMA) === */
+#variantSelectors{display:flex!important;flex-direction:column}
+#variantSelectors>.mb-2:has(.variant-options[data-property-type="1"]){order:-1;margin-bottom:22px!important}
+#variantSelectors .variant-options[data-property-type="1"]{gap:22px!important;padding:6px 2px 22px}
+#variantSelectors .variant-options[data-property-type="1"] .variant-option{position:relative!important;width:52px!important;height:52px!important;min-width:0!important;padding:0!important;border-radius:50%!important;border:2px solid transparent!important;border-style:solid!important;background:#fff!important;font-size:0!important;color:transparent!important;box-shadow:0 0 0 1px #d5d7db!important;opacity:1!important;text-decoration:none!important;transition:box-shadow .15s ease,transform .15s ease}
+#variantSelectors .variant-options[data-property-type="1"] .variant-option .color-swatch{position:absolute!important;top:4px!important;left:4px!important;right:4px!important;bottom:4px!important;width:auto!important;height:auto!important;margin:0!important;transform:none!important;border-radius:50%!important;border:1px solid rgba(0,0,0,.18)!important}
+#variantSelectors .variant-options[data-property-type="1"] .variant-option:hover{transform:scale(1.06)}
+#variantSelectors .variant-options[data-property-type="1"] .variant-option.selected{box-shadow:0 0 0 2px #111!important}
+#variantSelectors .variant-options[data-property-type="1"] .variant-option::after{content:attr(data-value);position:absolute;top:58px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;color:#555;white-space:nowrap}
+#variantSelectors .variant-options[data-property-type="1"] .variant-option.selected::after{color:#111;font-weight:800}
+     
+
+/* === Ficha en celular: comprar sin scroll (RUMA) === */
+@media (max-width:767.98px){
+.p-3.rounded.bg-light:has(#btnAddToCart){display:flex;flex-direction:column}
+.p-3.rounded.bg-light:has(#btnAddToCart)>nav{display:none}
+.p-3.rounded.bg-light:has(#btnAddToCart)>.rx-sh,.p-3.rounded.bg-light:has(#btnAddToCart)>.border-start,.p-3.rounded.bg-light:has(#btnAddToCart)>.rx-xs{order:3}
+.p-3.rounded.bg-light:has(#btnAddToCart)>.rx-sh{margin-top:16px}
+.p-3.rounded.bg-light:has(#btnAddToCart)>.product-buy-row{position:sticky;bottom:0;z-index:20;background:#fff;margin:6px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+.p-3.rounded.bg-light:has(#btnAddToCart)>#avisoStockVariante{margin-top:0!important;font-size:13px}
+#variantSelectors .variant-options:has(.variant-option[data-value^="Pack"]){gap:12px!important}
+#variantSelectors .variant-options:has(.variant-option[data-value^="Pack"]) .variant-option{min-height:0!important;padding:12px 14px 12px 54px!important;background-position:-6px 0!important}
+#variantSelectors  .variant-options:has(.variant-option[data-value^="Pack"]) .variant-option:first-child{height:64px}
+#variantSelectors .variant-options:has(.variant-option[data-value^="Pack"]) .variant-option[data-value="x1"]::after{display:none}
+#variantSelectors .variant-options:has(.variant-option[data-value^="Pack"]) .variant-option[data-value^="Pack"]{padding-top:18px!important}
+#variantSelectors .variant-options:has(.variant-option[data-value^="Pack"]) .variant-option::before{font-size:17px!important}
+#variantSelectors .variant-options:has(.variant-option[data-value^="Pack"])::after{bottom:auto!important;top:65px;right:12px!important;font-size:10.5px!important;padding:4px 9px!important}
+}
+   
+
+/* === Cuotas destacadas en tarjetas de ticket alto (RUMA) === */
+.card.rx-hi .installments-list{margin:2px 0 8px}
+.card.rx-hi .installments-badge{display:flex!important;flex-direction:column;align-items:flex-start;background:#fff3f3;border-left:3px solid #d62222;padding:5px 9px!important;white-space:normal;line-height:1.15}
+.card.rx-hi .installments-badge i{font-style:normal;font-size:11.5px;font-weight:600;color:#b51d1d}
+.card.rx-hi .installments-badge b{font-size:19px;font-weight:800;color:#111;letter-spacing:-.02em}
+ 
+
+/* === Circulos de color: ignorar foto de fondo (rx-ph) === */
+#variantSelectors .variant-options[data-property-type="1"] .variant-option.rx-ph{background-image:none!important;background-color:#fff!important;padding-left:0!important}
+#variantSelectors .variant-options[data-property-type="1"] .variant-option.rx-ph .color-swatch{display:block!important}
+ 
+
+/* Ficha de producto: galería abajo y descripción con más cuerpo (RUMA) */
+@media (min-width:992px){.product-gallery-desktop>.row{flex-direction:column}.product-gallery-desktop>.row>.col-10{order:1;flex:0 0 100%;max-width:100%;width:100%}.product-gallery-desktop>.row>.col-2.images{order:2;flex:0 0 auto;max-width:100%;width:100%;display:flex;gap:12px;margin-top:14px}.product-gallery-desktop .col-2.images>.image-container{flex:0 0 calc((100% - 60px)/6)}.product-gallery-desktop .col-2.images img{margin:0!important;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;border:1px solid #E5E9F2}}
+h2.fw-bold.fs-5{font-size:28px!important;color:#193566}.rx{max-width:1000px;font-size:17px;line-height:1.65;color:#1B2333}.rx>p{font-size:19px;font-weight:500;color:#13214A;line-height:1.6}.rx-h{font-size:24px!important;font-weight:800!important;color:#193566!important;padding-left:14px;border-left:5px solid #D62222;margin:36px 0 14px!important}.rx-ok li{padding:9px 0 9px 36px;font-size:17px}.rx-ok li b{color:#193566}.rx-ok li::before{width:24px;height:24px;line-height:24px;font-size:14px;top:9px}.rx-ben{gap:12px;margin-bottom:26px}.rx-ben div{background:#EEF2F9;padding:18px 10px}.rx-ben i{font-size:30px;color:#D62222}.rx-ben b{font-size:16px}.rx-ben span{font-size:13.5px;color:#4B5563}.rx-tags{gap:10px}.rx-tags span{font-size:15px;padding:7px 16px;background:#193566;color:#fff;border:0;font-weight:600}.rx-tab{font-size:16px}.rx-tab td{padding:11px}.rx-box li{padding:3px 0}.rx-faq summary{font-size:17px;padding:14px 40px 14px 16px}.rx-faq p{font-size:16px}
+@media (max-width:640px){h2.fw-bold.fs-5{font-size:22px!important}.rx{font-size:16px}.rx>p{font-size:17px}.rx-h{font-size:20px!important}.rx-ok li{font-size:16px}}
+
+/* Stock disponible · Llega hoy, con punto verde (RUMA) */
+:is(.p-3.rounded.bg-light:has(#btnAddToCart),#avisoStockVariante)>p.fw-bold[data-l]{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#12703C;font-size:15px;margin:10px 0 6px}:is(.p-3.rounded.bg-light:has(#btnAddToCart),#avisoStockVariante)>p.fw-bold[data-l]::before{content:'';flex:0 0 11px;width:11px;height:11px;border-radius:50%!important;background:#16A34A;animation:rxdot 1.6s infinite}:is(.p-3.rounded.bg-light:has(#btnAddToCart),#avisoStockVariante)>p.fw-bold[data-l]:not([data-l=''])::after{content:'· ' attr(data-l);color:#1B2333;font-weight:800}
+@keyframes rxdot{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6)}70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+
+/* Sin stock: botón Avisame cuando llegue stock por WhatsApp (RUMA) */
+body:has(#btnAddToCart:disabled) .chat_buttons a.whatsapp{display:flex!important;align-items:center;justify-content:center;gap:10px;position:fixed;z-index:1050;right:28px;bottom:28px;left:auto;top:auto;width:auto;height:auto;padding:15px 24px;border-radius:999px!important;background:#25D366;color:#fff!important;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}body:has(#btnAddToCart:disabled) .chat_buttons a.whatsapp i{font-size:22px;color:#fff}body:has(#btnAddToCart:disabled) .chat_buttons a.whatsapp::after{content:'Avisame cuando llegue stock'}
+@media (max-width:767.98px){body:has(#btnAddToCart:disabled) .chat_buttons a.whatsapp{left:16px;right:16px;bottom:92px}}
+
+/* Carrito: barra de envío gratis moderna (RUMA) */
+.rf{gap:14px;background:#EEF7EF;border:1px solid #CFE6D2;border-left:5px solid #228E2A;padding:16px 18px;margin:0 0 14px}.rf>i{font-size:34px;color:#228E2A}.rf p{font-size:17px;font-weight:600;color:#13214A;line-height:1.35;margin:0 0 10px}.rf p b{font-weight:800;color:#1B7A23}.rf p.rf-ok{font-size:17px;font-weight:800;color:#1B7A23}.rf-bar{height:14px;background:#D6E5D8;border-radius:999px!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}.rf-bar i{border-radius:999px!important;background-color:#2FA83A;background-image:linear-gradient(45deg,rgba(255,255,255,.22) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.22) 75%,transparent 75%);background-size:18px 18px;animation:rfmv 1s linear infinite}@keyframes rfmv{to{background-position:18px 0}}
+
+/* Cuotas: todas las tarjetas bancarias (RUMA) */
+.rx-cu small{font-size:0!important}.rx-cu small::after{content:'Con todas las tarjetas bancarias';font-size:12px}
+
+/* RUMA: barra de anuncios con letra más grande (rx-ann-letra) */
+.ann-bar--main .ann-bar__text{font-size:15.5px!important;font-weight:600!important;letter-spacing:.2px}
+.ann-bar--main .ann-bar__viewport{padding-top:4px;padding-bottom:4px}
+
