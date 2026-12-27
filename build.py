@@ -7,6 +7,7 @@ MODULOS = [
     "entrega/entrega.js",
     "aviso-stock/aviso-stock.js",
     "carrito/carrito.js",
+    "videos-inicio/videos-inicio.js",
 ]
 out = ["/* RUMA - código de la tienda. Generado con build.py: no editar a mano. */"]
 for m in MODULOS:

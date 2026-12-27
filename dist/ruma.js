@@ -18,3 +18,138 @@ try{
 !function(){var t=55e3,e=[],r=30,n=79699,a=100,o=.05,c=null,i=0,d="";function u(t,e){return[].slice.call((e||document).querySelectorAll(t))}function s(t){return"$"+Math.round(t).toLocaleString("es-AR")}function l(t,e){try{if(void 0===e)return sessionStorage.getItem(t);sessionStorage.setItem(t,e)}catch(t){}}function f(t,e){var r=new FormData;for(var n in e)r.append(n,e[n]);return fetch(t,{method:"POST",body:r})}function p(){return fetch("/ajax/components/get_cart_content").then((t=>t.json())).then((t=>(c=t,t)))}function m(){u("#cartContentContainer").forEach((t=>{window.fetchCartContent&&fetchCartContent(t)}))}function _(){return c&&c.products.filter((t=>t.product_id==n))[0]}function v(){return c.products.reduce(((t,e)=>e.product_id==n?t:t+e.price*e.quantity),0)}function h(){return Math.max(1,Math.round(v()*o/a))}function b(){i=0,d="",p().then(m)}function w(t,e,r,n){var a=t.querySelector("."+e);return a||((a=document.createElement("div")).className=e),"top"===r?t.firstChild!==a&&t.insertBefore(a,t.firstChild):n&&a.parentNode!==n.parentNode&&n.parentNode.insertBefore(a,n),a}function g(t,e){t.__h!==e&&(t.innerHTML=e,t.__h=e)}function C(t){return"\x3cdiv class=rf-bar>\x3ci style='width:"+Math.max(3,Math.min(100,t))+"%'>\x3c/i>\x3c/div>"}function E(o){if(c){if(!c.products.length)return l("rumaFree","0"),void u(".rf,.rw,.rp",o).forEach((t=>{t.remove()}));var d,p=+c.cart.subtotal,m=+c.cart.total+ +(c.cart.payment_discount_amount||0);p<t?d="\x3cp>Te faltan \x3cb>"+s(t-p)+"\x3c/b> para el \x3cb>envío gratis en AMBA\x3c/b>\x3c/p>"+C(p/t*100):(d="\x3cp class=rf-ok>¡Envío gratis en AMBA desbloqueado! 🎉\x3c/p>"+C(100),"0"===l("rumaFree")&&(()=>{var t=()=>{confetti({particleCount:140,spread:80,origin:{y:.3},zIndex:3e3,colors:["#193566","#D62222","#228E2A","#FAB900"]})};if(window.confetti)return t();var e=document.createElement("script");e.src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js",e.addEventListener("load",t),document.head.appendChild(e)})(),l("rumaFree","1")),p<t&&l("rumaFree","0"),g(w(o,"rf","top"),"\x3ci class='bi bi-truck'>\x3c/i>\x3cdiv>"+d+"\x3c/div>");var y=_();u("[id^=productRow_]",o).forEach((t=>{t.classList.toggle("rw-row",!!y&&t.id==="productRow_"+y.cart_product_id)}));var A=o.querySelector("#btnContinueShopping");if(A){var F=A.closest(".row")||A.parentNode,q=(y?y.quantity:h())*a,x=w(o,"rw","before",F);x.classList.toggle("on",!!y),g(x,"\x3ci class='bi bi-shield-check'>\x3c/i>\x3cdiv>\x3cb>Garantía Extendida 24 meses\x3c/b>\x3csmall>\x3c/small>\x3cem>"+s(q)+"\x3c/em>\x3c/div>\x3cbutton>"+(y?"✓ Agregada":"Agregar")+"\x3c/button>"),x.__l||(x.__l=1,x.addEventListener("click",(t=>{t.target.closest("button")&&(x.classList.remove("ask"),(()=>{if(!i){i=1;var t=_();(t?f("/ajax/cart/remove_product",{cartProductId:t.cart_product_id}):f("/ajax/cart/add_product",{productId:n,quantity:h(),variantId:""})).then(b)}})())})));var I=w(o,"rp","before",F);g(I,"\x3cbutton data-p=t>TRANSFERENCIA · "+s(m*(1-r/100))+"\x3c/button>\x3cbutton data-p=m>PAGO CON TARJETA O MERCADO PAGO · "+s(m)+"\x3csmall>\x3c/small>\x3c/button>"),I.__w=x,I.__b=A,I.__l||(I.__l=1,I.addEventListener("click",(t=>{var e=t.target.closest("button");if(e){if(!_()&&"1"!==l("rumaAsk"))return l("rumaAsk","1"),I.__w.classList.add("ask"),void I.__w.scrollIntoView({block:"center",behavior:"smooth"});l("rumaPago",e.getAttribute("data-p")),I.__b.click()}})))}}}function y(){if(c){var t=c.products.reduce(((t,e)=>e.product_id==n?t:t+ +e.quantity),0);u("#spanTotalQuantity,.productos_total").forEach((e=>{e.textContent!=t&&(e.textContent=t)}))}else y.l||(y.l=1,p())}var A=0;function F(){var t;A=0,(t=window.add_to_cart)&&!t.__r&&(window.add_to_cart=function(e,r,n){var a=t.apply(this,arguments);return n||setTimeout((()=>{var t=document.getElementById("cartDrawer");if(t&&window.bootstrap){bootstrap.Offcanvas.getOrCreateInstance(t).show();var e=t.querySelector("#cartContentContainer");e&&window.fetchCartContent&&fetchCartContent(e)}}),700),a},window.add_to_cart.__r=1),function(){var t=u("#cartContentContainer");if(t.length){var e=t.map((t=>u("[id^=productRow_]",t).map((t=>t.id+t.textContent.replace(/\s+/g,""))).join()+u(".row",t).length)).join("|");e!==d?(d=e,p().then((()=>{var e;(e=_())&&!i&&(v()?e.quantity!==h()&&(i=1,f("/ajax/cart/update_quantity",{cartProductId:e.cart_product_id,quantity:h()}).then(b)):(i=1,f("/ajax/cart/remove_product",{cartProductId:e.cart_product_id}).then(b))),t.forEach(E)}))):t.forEach(E)}}(),y()}p(),"loading"!==document.readyState?F():document.addEventListener("DOMContentLoaded",F),new MutationObserver((()=>{A||(A=1,requestAnimationFrame(F))})).observe(document.documentElement,{childList:!0,subtree:!0}),setInterval(F,5e3)}()
 
 }catch(e){console.error('RUMA carrito/carrito.js',e)}
+/* --- videos-inicio/videos-inicio.js --- */
+try{
+/* Videos del inicio: carrusel de videos verticales (9:16) con el producto debajo.
+   - Tocar el video o el producto lleva a la ficha; el "+" agrega al carrito con la función nativa de Mernet
+     (si el producto tiene variantes, abre el selector de variantes de Mernet).
+   - Los videos no se descargan hasta que el visitante llega a la sección, y solo se reproducen los que están en pantalla.
+   Para cambiar los videos: editar VIDEOS (archivo dentro de videos-inicio/videos/ + link del producto). */
+(function () {
+  var TITULO = "Productos en acción";
+  var VIDEOS = [
+    { video: "kit-jardin", producto: "kit-jardin-total-pistola-de-riego-regador-giratorio-y-tridente" },
+    { video: "reflector-sensor", producto: "reflector-led-exterior-con-sensor-de-movimiento-30w-o-50w" },
+    { video: "velador", producto: "velador-imola-con-lampara-led-filamento-vintage-st64" },
+    { video: "llave-impacto", producto: "llave-de-impacto-inalambrica-350-nm-total-tiwli2035-4" }
+  ];
+  var DESCUENTO_TRANSFERENCIA = 0.30;
+
+  if (!/^\/?$/.test(location.pathname)) return; // solo en el inicio
+  var script = document.currentScript;
+  var BASE = (script && script.src.indexOf("/dist/") > -1 ? script.src.split("/dist/")[0] : "https://cdn.jsdelivr.net/gh/gogehub/ruma-web@main") + "/videos-inicio/videos/";
+
+  var CSS = ".rxv{padding:48px 0 56px;background:#fff}.rxv h2{font-weight:700;font-size:1.6rem;margin:0 0 20px}" +
+    ".rxv__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}" +
+    ".rxv__track::-webkit-scrollbar{display:none}" +
+    ".rxv__card{scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;min-width:0}" +
+    ".rxv__media{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#e9edf3}" +
+    ".rxv__media video,.rxv__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}" +
+    ".rxv__snd{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;z-index:2}" +
+    ".rxv__prod{display:flex;align-items:center;gap:10px;border:1px solid #e6e8ec;border-radius:12px;padding:8px;background:#fff;min-height:64px}" +
+    ".rxv__prod>a{display:flex;align-items:center;gap:10px;min-width:0;flex:1;color:inherit;text-decoration:none}" +
+    ".rxv__prod img{width:46px;height:46px;object-fit:cover;border-radius:8px;flex:none}" +
+    ".rxv__name{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" +
+    ".rxv__price{font-weight:700;font-size:15px;margin-top:2px}.rxv__tr{display:block;color:#228E2A;font-size:11.5px;font-weight:600}" +
+    ".rxv__add{flex:none;width:38px;height:38px;border-radius:10px!important;padding:0!important;font-size:20px;line-height:1}" +
+    ".rxv__ss{flex:none;font-size:11px;color:#888}" +
+    "@media(max-width:991.98px){.rxv{padding:32px 0 40px}.rxv h2{font-size:1.3rem}.rxv__track{grid-auto-columns:62%;gap:12px}}";
+
+  function money(n) { return "$" + Math.round(n).toLocaleString("es-AR"); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+  function datosProducto(slug) {
+    return fetch("/producto/" + slug).then(function (r) { return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, "text/html");
+      var b = d.querySelector("button.add_to_cart[data-product-id]");
+      var f = d.querySelector("[data-favorite-toggle][data-product-id]");
+      var og = d.querySelector('meta[property="og:image"]');
+      var src = b || f;
+      if (!src) return null;
+      return {
+        url: "/producto/" + slug,
+        nombre: src.dataset.productName,
+        precio: parseFloat(src.dataset.productPrice) || 0,
+        imagen: (b && b.dataset.productImage) || (og && og.content) || "",
+        boton: b && !b.disabled ? b.dataset : null
+      };
+    }).catch(function () { return null; });
+  }
+
+  function tarjeta(item) {
+    var card = el("div", "rxv__card");
+    var media = el("a", "rxv__media");
+    media.href = "/producto/" + item.producto;
+    var v = document.createElement("video");
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.poster = BASE + item.video + ".jpg";
+    v.dataset.src = BASE + item.video + ".mp4";
+    var snd = el("button", "rxv__snd", "<i class='bi bi-volume-mute-fill'></i>");
+    snd.type = "button"; snd.setAttribute("aria-label", "Activar sonido");
+    snd.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      v.muted = !v.muted;
+      snd.innerHTML = v.muted ? "<i class='bi bi-volume-mute-fill'></i>" : "<i class='bi bi-volume-up-fill'></i>";
+    });
+    media.appendChild(v); media.appendChild(snd);
+    var prod = el("div", "rxv__prod");
+    card.appendChild(media); card.appendChild(prod);
+
+    datosProducto(item.producto).then(function (p) {
+      if (!p) { card.remove(); return; }
+      var a = el("a", "", (p.imagen ? "<img loading='lazy' alt='' src='" + p.imagen + "'>" : "") +
+        "<div style='min-width:0'><div class='rxv__name'></div><div class='rxv__price'>" + money(p.precio) +
+        "<span class='rxv__tr'>" + money(p.precio * (1 - DESCUENTO_TRANSFERENCIA)) + " con transferencia</span></div></div>");
+      a.href = p.url;
+      a.querySelector(".rxv__name").textContent = p.nombre;
+      prod.appendChild(a);
+      if (p.boton) {
+        var add = el("button", "btn btn-primary rxv__add", "+");
+        add.type = "button"; add.title = "Agregar al carrito";
+        for (var k in p.boton) add.dataset[k] = p.boton[k];
+        add.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (typeof add_to_cart === "function" && typeof createProductObjectFromButton === "function") {
+            add_to_cart(add, createProductObjectFromButton(add));
+          } else { location.href = p.url; }
+        });
+        prod.appendChild(add);
+      } else {
+        prod.appendChild(el("span", "rxv__ss", "Sin stock"));
+      }
+    });
+    return { card: card, video: v };
+  }
+
+  function montar() {
+    var main = document.querySelector("main") || document.body;
+    var st = el("style"); st.textContent = CSS; document.head.appendChild(st);
+    var sec = el("section", "rxv"), cont = el("div", "container");
+    cont.appendChild(el("h2", "", TITULO));
+    var track = el("div", "rxv__track");
+    cont.appendChild(track); sec.appendChild(cont); main.appendChild(sec);
+    var vids = [];
+
+    var verVideo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) { v.src = v.dataset.src; }
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+        } else { v.pause(); }
+      });
+    }, { threshold: 0.4 });
+
+    var cargado = false;
+    new IntersectionObserver(function (es, obs) {
+      if (cargado || !es.some(function (e) { return e.isIntersecting; })) return;
+      cargado = true; obs.disconnect();
+      VIDEOS.forEach(function (it) { var t = tarjeta(it); track.appendChild(t.card); vids.push(t.video); verVideo.observe(t.video); });
+    }, { rootMargin: "400px 0px" }).observe(sec);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montar); else montar();
+})();
+
+}catch(e){console.error('RUMA videos-inicio/videos-inicio.js',e)}

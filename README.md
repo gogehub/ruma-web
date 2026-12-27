@@ -12,7 +12,7 @@ Recursos públicos de la tienda [distribuidoraruma.com.ar](https://distribuidora
 | `entrega/` | Fecha estimada de llegada y costo de envío por zona, corte de las 12 h y feriados. |
 | `aviso-stock/` | Link de WhatsApp "avisame cuando haya stock" con producto y variante. |
 | `carrito/` | Barra de envío gratis en AMBA, Garantía Extendida 24 meses y precios por medio de pago. |
-| `videos-inicio/` | Carrusel de videos de productos del inicio (en preparación). |
+| `videos-inicio/` | Carrusel de videos de productos del inicio: el código y los videos (`videos/`, en MP4 720×1280 con su portada JPG). Para cambiar videos o productos se edita la lista `VIDEOS`. |
 | `estilos/` | Respaldo del CSS de la tienda (la tienda no lo carga: el CSS vive en Mernet). |
 | `dist/` | `ruma.js`: todo el JS junto, que es lo que carga la tienda. Se genera con `build.py`. |
 
