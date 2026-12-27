@@ -71,7 +71,7 @@ try{
         nombre: src.dataset.productName,
         precio: parseFloat(src.dataset.productPrice) || 0,
         imagen: (b && b.dataset.productImage) || (og && og.content) || "",
-        boton: b && !b.disabled ? b.dataset : null
+        boton: b && (!b.disabled || b.dataset.hasVariants === "1") ? b.dataset : null
       };
     }).catch(function () { return null; });
   }
