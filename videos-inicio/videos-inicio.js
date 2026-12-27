@@ -26,7 +26,7 @@
     ".rxv__tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#d62222;background:#fdecec;border-radius:999px;padding:6px 14px;margin-bottom:14px}" +
     ".rxv__tag i{width:8px;height:8px;border-radius:50%;background:#d62222;animation:rxvp 1.4s infinite}" +
     "@keyframes rxvp{0%{box-shadow:0 0 0 0 rgba(214,34,34,.6)}70%{box-shadow:0 0 0 8px rgba(214,34,34,0)}100%{box-shadow:0 0 0 0 rgba(214,34,34,0)}}" +
-    ".rxv__title{font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(1.65rem,3.4vw,2.7rem);line-height:1.05;letter-spacing:-.5px;color:#1a3465;margin:0 0 14px}" +
+    ".rxv__title{font-family:Montserrat,sans-serif!important;font-weight:800!important;text-transform:uppercase;font-size:clamp(1.9rem,3.6vw,3rem)!important;line-height:1.02!important;letter-spacing:-.5px;color:#1a3465!important;margin:0 0 16px!important}" +
     ".rxv__title span{display:block;color:#d62222}" +
     ".rxv__sub{font-size:clamp(.95rem,1.3vw,1.08rem);line-height:1.5;color:#4a5568;margin:0}" +
     ".rxv__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}" +
