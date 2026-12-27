@@ -34,5 +34,6 @@ desde jsDelivr, fijada a una versión (el ID de un commit) del repositorio:
 
 ## Versión publicada en la tienda
 
-- `d852b22b9938144bff43c246fd03dfcebc5aac53` (27/12/2026): carrusel de videos del inicio (prueba con 4 videos, al final de la página). **Publicada.**
+- `59d3f2f546324479f5f48af57f5cb06d772c4b4b` (27/12/2026): videos con sonido y más livianos, carga anticipada, títulos cortos y nuevo encabezado. **Publicada.**
+- `d852b22b9938144bff43c246fd03dfcebc5aac53` (27/12/2026): carrusel de videos del inicio (prueba con 4 videos, al final de la página).
 - `790a0ec1a32221252d735f93c7853b8cd2f5b6d8` (27/12/2026): migración del código que estaba en Mernet > Código externo.
