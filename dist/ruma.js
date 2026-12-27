@@ -26,12 +26,16 @@ try{
    - Los videos no se descargan hasta que el visitante llega a la sección, y solo se reproducen los que están en pantalla.
    Para cambiar los videos: editar VIDEOS (archivo dentro de videos-inicio/videos/ + link del producto). */
 (function () {
-  var TITULO = "Productos en acción";
+  var ETIQUETA = "Videos reales";
+  var TITULO_1 = "Miralos funcionar";
+  var TITULO_2 = "antes de comprarlos";
+  var SUBTITULO = "Grabamos cada producto en nuestro depósito: lo sacamos de la caja, lo probamos y te mostramos cómo funciona de verdad. Tocá el video para ver la ficha completa o sumalo al carrito con el +.";
+  /* titulo: nombre corto que se ve completo debajo del video (si se deja vacío, usa el nombre de la ficha) */
   var VIDEOS = [
-    { video: "kit-jardin", producto: "kit-jardin-total-pistola-de-riego-regador-giratorio-y-tridente" },
-    { video: "reflector-sensor", producto: "reflector-led-exterior-con-sensor-de-movimiento-30w-o-50w" },
-    { video: "velador", producto: "velador-imola-con-lampara-led-filamento-vintage-st64" },
-    { video: "llave-impacto", producto: "llave-de-impacto-inalambrica-350-nm-total-tiwli2035-4" }
+    { video: "kit-jardin", titulo: "Kit de jardín TOTAL", producto: "kit-jardin-total-pistola-de-riego-regador-giratorio-y-tridente" },
+    { video: "reflector-sensor", titulo: "Reflector LED con sensor", producto: "reflector-led-exterior-con-sensor-de-movimiento-30w-o-50w" },
+    { video: "velador", titulo: "Velador Imola vintage", producto: "velador-imola-con-lampara-led-filamento-vintage-st64" },
+    { video: "llave-impacto", titulo: "Llave de impacto 350 Nm", producto: "llave-de-impacto-inalambrica-350-nm-total-tiwli2035-4" }
   ];
   var DESCUENTO_TRANSFERENCIA = 0.30;
 
@@ -39,7 +43,14 @@ try{
   var script = document.currentScript;
   var BASE = (script && script.src.indexOf("/dist/") > -1 ? script.src.split("/dist/")[0] : "https://cdn.jsdelivr.net/gh/gogehub/ruma-web@main") + "/videos-inicio/videos/";
 
-  var CSS = ".rxv{padding:48px 0 56px;background:#fff}.rxv h2{font-weight:700;font-size:1.6rem;margin:0 0 20px}" +
+  var CSS = ".rxv{padding:56px 0 60px;background:#fff}" +
+    ".rxv__head{text-align:center;max-width:760px;margin:0 auto 28px}" +
+    ".rxv__tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#d62222;background:#fdecec;border-radius:999px;padding:6px 14px;margin-bottom:14px}" +
+    ".rxv__tag i{width:8px;height:8px;border-radius:50%;background:#d62222;animation:rxvp 1.4s infinite}" +
+    "@keyframes rxvp{0%{box-shadow:0 0 0 0 rgba(214,34,34,.6)}70%{box-shadow:0 0 0 8px rgba(214,34,34,0)}100%{box-shadow:0 0 0 0 rgba(214,34,34,0)}}" +
+    ".rxv__title{font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(1.65rem,3.4vw,2.7rem);line-height:1.05;letter-spacing:-.5px;color:#1a3465;margin:0 0 14px}" +
+    ".rxv__title span{display:block;color:#d62222}" +
+    ".rxv__sub{font-size:clamp(.95rem,1.3vw,1.08rem);line-height:1.5;color:#4a5568;margin:0}" +
     ".rxv__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}" +
     ".rxv__track::-webkit-scrollbar{display:none}" +
     ".rxv__card{scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;min-width:0}" +
@@ -49,11 +60,11 @@ try{
     ".rxv__prod{display:flex;align-items:center;gap:10px;border:1px solid #e6e8ec;border-radius:12px;padding:8px;background:#fff;min-height:64px}" +
     ".rxv__prod>a{display:flex;align-items:center;gap:10px;min-width:0;flex:1;color:inherit;text-decoration:none}" +
     ".rxv__prod img{width:46px;height:46px;object-fit:cover;border-radius:8px;flex:none}" +
-    ".rxv__name{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" +
+    ".rxv__name{font-size:13.5px;font-weight:600;line-height:1.25}" +
     ".rxv__price{font-weight:700;font-size:15px;margin-top:2px}.rxv__tr{display:block;color:#228E2A;font-size:11.5px;font-weight:600}" +
     ".rxv__add{flex:none;width:38px;height:38px;border-radius:10px!important;padding:0!important;font-size:20px;line-height:1}" +
     ".rxv__ss{flex:none;font-size:11px;color:#888}" +
-    "@media(max-width:991.98px){.rxv{padding:32px 0 40px}.rxv h2{font-size:1.3rem}.rxv__track{grid-auto-columns:62%;gap:12px}}";
+    "@media(max-width:991.98px){.rxv{padding:40px 0 44px}.rxv__head{margin-bottom:20px}.rxv__track{grid-auto-columns:62%;gap:12px}}";
 
   function money(n) { return "$" + Math.round(n).toLocaleString("es-AR"); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -81,15 +92,19 @@ try{
     var media = el("a", "rxv__media");
     media.href = "/producto/" + item.producto;
     var v = document.createElement("video");
-    v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.className = "rxv__vid";
     v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
-    v.poster = BASE + item.video + ".jpg";
+    v.poster = BASE + item.video + ".webp";
     v.dataset.src = BASE + item.video + ".mp4";
     var snd = el("button", "rxv__snd", "<i class='bi bi-volume-mute-fill'></i>");
     snd.type = "button"; snd.setAttribute("aria-label", "Activar sonido");
     snd.addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation();
-      v.muted = !v.muted;
+      var activar = v.muted;
+      document.querySelectorAll(".rxv__vid").forEach(function (o) { o.muted = true; });
+      document.querySelectorAll(".rxv__snd").forEach(function (b) { b.innerHTML = "<i class='bi bi-volume-mute-fill'></i>"; });
+      v.muted = !activar;
+      if (activar && v.paused) { var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); }
       snd.innerHTML = v.muted ? "<i class='bi bi-volume-mute-fill'></i>" : "<i class='bi bi-volume-up-fill'></i>";
     });
     media.appendChild(v); media.appendChild(snd);
@@ -102,7 +117,7 @@ try{
         "<div style='min-width:0'><div class='rxv__name'></div><div class='rxv__price'>" + money(p.precio) +
         "<span class='rxv__tr'>" + money(p.precio * (1 - DESCUENTO_TRANSFERENCIA)) + " con transferencia</span></div></div>");
       a.href = p.url;
-      a.querySelector(".rxv__name").textContent = p.nombre;
+      a.querySelector(".rxv__name").textContent = item.titulo || p.nombre;
       prod.appendChild(a);
       if (p.boton) {
         var add = el("button", "btn btn-primary rxv__add", "+");
@@ -128,11 +143,22 @@ try{
     var main = document.querySelector("main") || document.body;
     var st = el("style"); st.textContent = CSS; document.head.appendChild(st);
     var sec = el("section", "rxv"), cont = el("div", "container");
-    cont.appendChild(el("h2", "", TITULO));
+    var head = el("div", "rxv__head", "<span class='rxv__tag'><i></i></span><h2 class='rxv__title'><span></span></h2><p class='rxv__sub'></p>");
+    head.querySelector(".rxv__tag").appendChild(document.createTextNode(ETIQUETA));
+    var h2 = head.querySelector(".rxv__title"); h2.insertBefore(document.createTextNode(TITULO_1), h2.firstChild);
+    h2.querySelector("span").textContent = TITULO_2;
+    head.querySelector(".rxv__sub").textContent = SUBTITULO;
+    cont.appendChild(head);
     var track = el("div", "rxv__track");
     cont.appendChild(track); sec.appendChild(cont); main.appendChild(sec);
-    var vids = [];
 
+    // 1) Cerca de la sección (1500 px): arma las tarjetas, pide los datos de los productos y las portadas.
+    // 2) Cerca de cada video (800 px): empieza a descargarlo.  3) Visible: se reproduce; fuera de pantalla: pausa.
+    var cargarVideo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !e.target.src) { e.target.preload = "auto"; e.target.src = e.target.dataset.src; e.target.load(); cargarVideo.unobserve(e.target); }
+      });
+    }, { rootMargin: "800px 800px" });
     var verVideo = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var v = e.target;
@@ -143,12 +169,12 @@ try{
       });
     }, { threshold: 0.4 });
 
-    var cargado = false;
+    var armado = false;
     new IntersectionObserver(function (es, obs) {
-      if (cargado || !es.some(function (e) { return e.isIntersecting; })) return;
-      cargado = true; obs.disconnect();
-      VIDEOS.forEach(function (it) { var t = tarjeta(it); track.appendChild(t.card); vids.push(t.video); verVideo.observe(t.video); });
-    }, { rootMargin: "400px 0px" }).observe(sec);
+      if (armado || !es.some(function (e) { return e.isIntersecting; })) return;
+      armado = true; obs.disconnect();
+      VIDEOS.forEach(function (it) { var t = tarjeta(it); track.appendChild(t.card); cargarVideo.observe(t.video); verVideo.observe(t.video); });
+    }, { rootMargin: "1500px 0px" }).observe(sec);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montar); else montar();
