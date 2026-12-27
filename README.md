@@ -19,15 +19,19 @@ Recursos públicos de la tienda [distribuidoraruma.com.ar](https://distribuidora
 ## Cómo llega a la tienda
 
 En Mernet > Configuraciones > Código externo hay una sola línea que carga `dist/ruma.js`
-desde jsDelivr, fijada a una versión (tag) del repositorio:
+desde jsDelivr, fijada a una versión (el ID de un commit) del repositorio:
 
 ```html
-<script defer src="https://cdn.jsdelivr.net/gh/gogehub/ruma-web@vX/dist/ruma.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/gogehub/ruma-web@<ID-del-commit>/dist/ruma.js"></script>
 ```
 
 ## Cómo hacer un cambio
 
 1. Editar el archivo de la funcionalidad.
 2. `python3 build.py` para regenerar `dist/ruma.js`.
-3. Commit, crear un tag nuevo (`v2`, `v3`…) y cambiar el número de versión en la línea de Mernet.
-4. Para volver atrás: poner en Mernet el tag anterior.
+3. Commit y push. Copiar el ID del commit nuevo y reemplazarlo en la línea de Mernet.
+4. Para volver atrás: poner en Mernet el ID del commit anterior.
+
+## Versión publicada en la tienda
+
+- `790a0ec1a32221252d735f93c7853b8cd2f5b6d8` (27/12/2026): migración del código que estaba en Mernet > Código externo.
