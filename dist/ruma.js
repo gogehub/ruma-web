@@ -356,7 +356,7 @@ try{
     ".rxf summary .rx-ico{position:absolute;right:4px;top:50%;margin-top:-12px;color:#1a3465;transition:transform .2s}" +
     ".rxf details[open] summary .rx-ico{transform:rotate(180deg)}" +
     ".rxf details p{margin:0 0 18px}" +
-    "@media(max-width:991.98px){.rxf__hero{grid-template-columns:1fr;gap:22px}.rxf__vids{gap:8px}.rxf__ben{grid-template-columns:1fr 1fr;gap:10px}.rxf__ben>div{padding:16px 14px}.rxf__pasos{grid-template-columns:1fr;gap:10px}.rxf__ad{gap:8px}.rxf__ad figcaption{font-size:13px;padding:4px 10px;left:8px;top:8px}}" +
+    "@media(max-width:991.98px){.rxf__hero{grid-template-columns:1fr;gap:22px}.rxf__vids{gap:8px}.rxf__ben{grid-template-columns:1fr 1fr;gap:10px}.rxf__ben>div{padding:16px 14px}.rxf__pasos{grid-template-columns:1fr;gap:10px}.rxf__ad{grid-template-columns:1fr;gap:8px}.rxf__ad figcaption{font-size:13px;padding:4px 10px;left:8px;top:8px}}" +
     "@media(max-width:400px){.rxf__ben b{font-size:16px}.rxf__ben p{font-size:15px}}" +
     /* 4) completá tu compra */
     ".rxc{margin:16px 0 4px;padding:14px;border:2px solid #1a3465;background:#fff}" +

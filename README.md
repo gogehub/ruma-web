@@ -36,6 +36,16 @@ desde jsDelivr, fijada a una versión (el ID de un commit) del repositorio:
 
 - `ficha/`: ficha de producto estilo Voltra. Contenido por producto en `FICHAS` (por ID de Mernet); `TODAS` activa la barra fija y la primera pantalla del celular en todas las fichas.
 
+## Criterios de textos, íconos y diseño (toda la web)
+
+Quien nos compra es mayormente gente de mediana edad. Todo lo nuevo sigue estas reglas:
+
+- **Íconos:** solo del set Lucide (`iconos/`), trazo fino y redondeado, siempre acompañados de un texto. No usar íconos sueltos ni emojis como íconos.
+- **Textos:** hablar del problema que resuelve el producto (el dolor del cliente) antes que de la ficha técnica. Oraciones cortas, en voseo, sin tecnicismos; si hace falta un dato técnico, explicar para qué sirve.
+- **Tamaños:** texto de lectura de 16 a 17 px como mínimo, títulos en Montserrat en el azul de la marca, buen contraste (texto #222 sobre fondo claro).
+- **Heurísticas de Nielsen:** el estado siempre visible (botón "Agregado", barra fija), lenguaje del cliente, una sola forma de hacer cada cosa en toda la web, prevenir errores (llevar a elegir variante antes de agregar), reconocer antes que recordar (precio y botón siempre a mano), diseño sin ruido.
+- **Nunca sacar al cliente de la web** con un llamado a la acción (por ejemplo, links a Mercado Libre).
+
 ## Versión publicada en la tienda
 
 - `868e3277fcf9d26e348adedcefc80ba79e97581d` (29/12/2026): ficha de producto (carpeta ficha): barra fija de compra, primera pantalla del celular, video, cómo se usa, preguntas frecuentes y completá tu compra; por ahora solo en el cortacerco. Reseñas sin link. **Publicada.**
