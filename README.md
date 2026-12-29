@@ -32,8 +32,11 @@ desde jsDelivr, fijada a una versión (el ID de un commit) del repositorio:
 3. Commit y push. Copiar el ID del commit nuevo y reemplazarlo en la línea de Mernet.
 4. Para volver atrás: poner en Mernet el ID del commit anterior.
 
+- `resenas/`: opiniones de compradores de Mercado Libre del mismo producto, con la fuente y el link. Se cargan por ID de producto en `RESENAS`.
+
 ## Versión publicada en la tienda
 
-- `59d3f2f546324479f5f48af57f5cb06d772c4b4b` (27/12/2026): videos con sonido y más livianos, carga anticipada, títulos cortos y nuevo encabezado. **Publicada.**
+- `0fe952e764302da61d5173b523e3cf084155e163` (29/12/2026): reseñas de Mercado Libre en la ficha de producto (carpeta resenas). **Publicada.**
+- `59d3f2f546324479f5f48af57f5cb06d772c4b4b` (27/12/2026): videos con sonido y más livianos, carga anticipada, títulos cortos y nuevo encabezado.
 - `d852b22b9938144bff43c246fd03dfcebc5aac53` (27/12/2026): carrusel de videos del inicio (prueba con 4 videos, al final de la página).
 - `790a0ec1a32221252d735f93c7853b8cd2f5b6d8` (27/12/2026): migración del código que estaba en Mernet > Código externo.
