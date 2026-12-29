@@ -212,7 +212,7 @@ function run(){
   var d=document.querySelector(".product-description");
   if(d)d.parentNode.insertBefore(box,d.nextSibling);else return;
   var t=document.querySelector("h1");
-  if(t){var m=document.createElement("div");m.className="rx-r-mini";m.innerHTML='<span class="rx-r-est" style="font-size:15px">'+est(R.prom)+'</span><b>'+R.prom.toFixed(1).replace(".",",")+'</b><span>('+R.total+' opiniones en Mercado Libre)</span>';m.onclick=function(){box.scrollIntoView({behavior:"smooth"})};t.parentNode.insertBefore(m,t.nextSibling)}
+  if(t){var m=document.createElement("div");m.className="rx-r-mini";m.innerHTML='<span class="rx-r-est" style="font-size:15px">'+est(R.prom)+'</span><b>'+R.prom.toFixed(1).replace(".",",")+'</b><span>('+R.total+' opiniones en Mercado Libre)</span>';m.onclick=function(){box.scrollIntoView({behavior:"smooth"})};var c=getComputedStyle(t.parentNode).display==="flex"?t.parentNode:t;c.parentNode.insertBefore(m,c.nextSibling)}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 })();
