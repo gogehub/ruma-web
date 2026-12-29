@@ -198,6 +198,8 @@ body:has(.offcanvas.show) .chat_buttons{display:none}
 /* RUMA: encabezado y menú de categorías fijos al bajar (rx-menu-fijo) */
 header.container-fluid{position:sticky!important;top:0;z-index:1030;background:#fff}
 nav.navbar--below{position:sticky!important;top:92px;z-index:1029;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+/* RUMA: en celular, el menú lateral por encima del encabezado fijo */
+.sidebar-container{z-index:1040!important}
 /* RUMA: selector de color sin tapar la primera letra */
 .variant-option:has(.color-swatch){padding-left:30px!important}
 
