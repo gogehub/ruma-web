@@ -270,6 +270,7 @@ try{
     }
   };
   var DESCUENTO_TRANSFERENCIA = 0.30;
+  var TODAS = false; // barra fija y primera pantalla del celular en todas las fichas
 
   var script = document.currentScript;
   var BASE = (script && script.src.indexOf("/dist/") > -1 ? script.src.split("/dist/")[0] : "https://cdn.jsdelivr.net/gh/gogehub/ruma-web@main") + "/ficha/videos/";
@@ -482,9 +483,11 @@ try{
   function montar() {
     var btn = document.getElementById("btnAddToCart");
     if (!btn) return;
+    var F = FICHAS[btn.dataset.productId];
+    // Por ahora solo en los productos cargados en FICHAS (prueba en el cortacerco). Para todas las fichas: TODAS = true.
+    if (!F && !TODAS) return;
     var st = el("style"); st.textContent = CSS; document.head.appendChild(st);
     barra(btn);
-    var F = FICHAS[btn.dataset.productId];
     if (!F) return;
     ficha(F, btn);
     if (F.completa && !document.querySelector(".rx-xs")) {
