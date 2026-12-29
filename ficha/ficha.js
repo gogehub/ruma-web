@@ -18,7 +18,7 @@
         ["Cargador", "para tenerlo listo cuando lo necesites."]
       ],
       cierre: "Todo viene incluido en la caja.",
-      video: "cortacerco-abuelo",
+      videos: ["cortacerco-abuelo", "cortacerco-prolijo"],
       pasos: [
         "Cargá las baterías con el cargador incluido.",
         "Colocá la batería en el mango hasta que haga clic.",
@@ -75,10 +75,11 @@
     "@media(max-width:575.98px){.rxb img{display:none}.rxb__n{font-size:12.5px}.rxb__btn{padding:12px 16px!important}}" +
     /* 3) bloque de la ficha */
     ".rxf{margin:34px 0 10px}" +
-    ".rxf__hero{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:44px;align-items:center}" +
-    ".rxf__media{position:relative;aspect-ratio:9/16;max-height:640px;background:#e9edf3;overflow:hidden}" +
+    ".rxf__hero{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:44px;align-items:center}" +
+    ".rxf__vids{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px}" +
+    ".rxf__media{position:relative;aspect-ratio:9/16;background:#e9edf3;overflow:hidden}" +
     ".rxf__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}" +
-    ".rxf__snd{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:2}" +
+    ".rxf__snd{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:2}" +
     ".rxf__tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#d62222;margin-bottom:10px}" +
     ".rxf h2{font-family:Montserrat,sans-serif!important;font-weight:800!important;font-size:clamp(1.6rem,2.6vw,2.3rem)!important;line-height:1.1!important;color:#1a3465!important;margin:0 0 14px!important}" +
     ".rxf p{font-size:16px;line-height:1.55;color:#333}" +
@@ -96,7 +97,7 @@
     ".rxf summary:after{content:'+';position:absolute;right:6px;top:10px;font-size:24px;font-weight:400;color:#1a3465}" +
     ".rxf details[open] summary:after{content:'–'}" +
     ".rxf details p{margin:0 0 16px;color:#444}" +
-    "@media(max-width:991.98px){.rxf__hero{grid-template-columns:1fr;gap:22px}.rxf__media{max-width:420px;width:100%;margin:0 auto}.rxf__pasos{grid-template-columns:1fr 1fr}}" +
+    "@media(max-width:991.98px){.rxf__hero{grid-template-columns:1fr;gap:22px}.rxf__vids{gap:8px}.rxf__pasos{grid-template-columns:1fr 1fr}}" +
     /* 4) completá tu compra */
     ".rxc{margin:16px 0 4px;padding:14px;border:2px solid #1a3465;background:#fff}" +
     ".rxc__h{font-weight:800;font-size:16px;color:#1a3465;margin-bottom:2px}.rxc__nota{font-size:13px;color:#555;margin-bottom:10px}" +
@@ -198,7 +199,10 @@
     var snd = el("button", "rxf__snd", "<i class='bi bi-volume-mute-fill'></i>");
     snd.type = "button"; snd.setAttribute("aria-label", "Activar sonido");
     function sonido() {
-      v.muted = !v.muted;
+      var activar = v.muted;
+      document.querySelectorAll(".rxf__media video").forEach(function (o) { o.muted = true; });
+      document.querySelectorAll(".rxf__snd").forEach(function (b) { b.innerHTML = "<i class='bi bi-volume-mute-fill'></i>"; });
+      v.muted = !activar;
       if (!v.muted && v.paused) { var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); }
       snd.innerHTML = v.muted ? "<i class='bi bi-volume-mute-fill'></i>" : "<i class='bi bi-volume-up-fill'></i>";
     }
@@ -220,9 +224,13 @@
     var desc = document.querySelector(".product-description");
     if (!desc) return;
     var s = el("section", "rxf");
-    if (F.video) {
+    var vids = F.videos || (F.video ? [F.video] : []);
+    if (vids.length) {
       var hero = el("div", "rxf__hero");
-      hero.appendChild(videoConSonido(F.video));
+      var fila = el("div", "rxf__vids"); // videos uno al lado del otro, fijos (sin deslizar)
+      fila.style.setProperty("--n", Math.min(vids.length, 3));
+      vids.slice(0, 3).forEach(function (n) { fila.appendChild(videoConSonido(n)); });
+      hero.appendChild(fila);
       var t = el("div", "rxf__txt");
       t.appendChild(txt(el("span", "rxf__tag"), "Miralo funcionar"));
       t.appendChild(txt(el("h2"), F.titulo));
