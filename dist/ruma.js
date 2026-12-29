@@ -352,6 +352,7 @@ try{
     ".rxf details{border-bottom:1px solid #dfe3ea}.rxf details:first-of-type{border-top:1px solid #dfe3ea}" +
     ".rxf summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:600;font-size:17px;position:relative;color:#222}" +
     ".rxf summary::-webkit-details-marker{display:none}" +
+    ".rxf summary:after,.rxf summary:before{content:none!important;display:none!important}" +
     ".rxf summary .rx-ico{position:absolute;right:4px;top:50%;margin-top:-12px;color:#1a3465;transition:transform .2s}" +
     ".rxf details[open] summary .rx-ico{transform:rotate(180deg)}" +
     ".rxf details p{margin:0 0 18px}" +
