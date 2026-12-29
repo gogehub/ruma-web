@@ -98,14 +98,14 @@
     ".rxf__sec h3{font-family:Montserrat,sans-serif!important;font-weight:800!important;font-size:clamp(1.4rem,2.2vw,1.8rem)!important;color:#1a3465!important;margin:0 0 20px!important}" +
     ".rx-ico{display:block;flex:none}" +
     /* antes / después */
-    ".rxf__ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}" +
+    ".rxf__ad{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px}" +
     ".rxf__ad figure{position:relative;margin:0}.rxf__ad img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}" +
     ".rxf__ad figcaption{position:absolute;left:12px;top:12px;padding:6px 14px;font-weight:700;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:#1a3465}" +
     ".rxf__ad figure:first-child figcaption{background:#555}" +
     /* beneficios */
     ".rxf__ben{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}" +
     ".rxf__ben>div{background:#f4f6f9;padding:22px 20px}" +
-    ".rxf__ic{width:52px;height:52px;border-radius:50%;background:#1a3465;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}" +
+    ".rxf__ic{width:52px;height:52px;border-radius:50%!important;background:#1a3465;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}" +
     ".rxf__ben b{display:block;font-size:18px;color:#1a3465;margin-bottom:6px;line-height:1.25}" +
     ".rxf__ben p{margin:0;font-size:16px;line-height:1.5}" +
     /* cómo se usa */
