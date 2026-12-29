@@ -60,7 +60,7 @@
     ".product-swiper-mobile .swiper-slide>img{width:100%!important;height:100%!important;object-fit:cover}" +
     ".product-swiper-mobile .swiper-slide>video{height:100%!important}" +
     ".product-swiper-mobile .video-shortcut-badge{display:none!important}" +
-    ".product-info-mobile h1{font-size:1.08rem!important;line-height:1.3!important;margin-bottom:2px!important}" +
+    "body .product-info-mobile h1.fs-5{font-size:19px!important;line-height:1.3!important;margin-bottom:2px!important}" +
     ".product-info-mobile{margin-top:4px!important}" +
     "}" +
     /* 2) barra fija */
