@@ -8,8 +8,8 @@ MODULOS = [
     "aviso-stock/aviso-stock.js",
     "carrito/carrito.js",
     "videos-inicio/videos-inicio.js",
-    "ficha-videos/ficha-videos.js",
     "resenas/resenas.js",
+    "ficha/ficha.js",
 ]
 out = ["/* RUMA - código de la tienda. Generado con build.py: no editar a mano. */"]
 for m in MODULOS:
