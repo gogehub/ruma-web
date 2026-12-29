@@ -10,8 +10,9 @@
 
   var FICHAS = {
     128068: {
-      titulo: "Dejá el cerco prolijo en minutos, sin cables",
-      texto: "Le ponés la batería y listo: sin alargues ni enchufes cerca. Es liviano para trabajar con los brazos en alto, y la espada de 46 cm te deja emparejar el ligustro de una pasada.",
+      etiqueta: "Miralo funcionar",
+      titulo: "Ese cerco que venís postergando, listo en un rato",
+      texto: "Sin alargues, sin enchufes cerca y sin pasarte la tarde con la tijera de podar. Le ponés la batería y en un rato tenés el frente prolijo.",
       trae: [
         ["Cortacerco TOTAL 20V", "con espada de 46 cm."],
         ["2 baterías de 20V", "mientras usás una, cargás la otra."],
@@ -19,17 +20,23 @@
       ],
       cierre: "Todo viene incluido en la caja.",
       videos: ["cortacerco-abuelo", "cortacerco-prolijo"],
+      antesDespues: { titulo: "Así queda tu cerco", antes: "cortacerco-antes", despues: "cortacerco-despues" },
+      beneficios: [
+        ["unplug", "Sin cables ni alargues", "Llegás a cualquier punto del jardín. No hay cable que se enganche ni que cortes sin querer."],
+        ["shield-check", "Seguro de usar", "Se agarra con las dos manos, tiene protector para la mano y se detiene apenas soltás el gatillo."],
+        ["timer", "Lo terminás en minutos", "La cuchilla corta de una pasada. Lo que te llevaba una mañana con la tijera, lo hacés en un rato."],
+        ["battery-charging", "No te quedás a mitad de camino", "Vienen dos baterías: mientras usás una, cargás la otra."]
+      ],
       pasos: [
-        "Cargá las baterías con el cargador incluido.",
-        "Colocá la batería en el mango hasta que haga clic.",
-        "Agarralo con las dos manos y apretá el gatillo con el seguro liberado.",
-        "Pasalo de abajo hacia arriba por los costados del cerco y terminá emparejando la parte de arriba."
+        ["battery-charging", "Cargá la batería", "Enchufá el cargador incluido y dejala cargar."],
+        ["zap", "Colocala en el mango", "Empujala hasta que haga clic. No hace falta nada más."],
+        ["hand", "Agarralo con las dos manos", "Apretá el gatillo y pasalo por el costado y la parte de arriba del cerco."]
       ],
       faq: [
         ["¿Viene con batería y cargador?", "Sí. Es el kit completo: trae 2 baterías de 20V y el cargador, listo para usar."],
-        ["¿Qué largo de corte tiene?", "La espada mide 46 cm (18 pulgadas), ideal para cercos de ligustro, arbustos y setos."],
-        ["¿Sirven las baterías para otras herramientas?", "Sí. Son baterías TOTAL de 20V y sirven para toda la línea inalámbrica TOTAL 20V: soplador, bordeadora, taladros y más, que podés comprar sin batería."],
-        ["¿Es pesado?", "No. Al no tener motor a nafta ni cable, es liviano y se maneja cómodo con las dos manos, incluso con los brazos en alto."],
+        ["¿Qué largo de corte tiene?", "La espada mide 46 cm. Sirve para cercos de ligustro, arbustos y setos."],
+        ["¿Sirven las baterías para otras herramientas?", "Sí. Son baterías TOTAL de 20V y funcionan con toda la línea inalámbrica TOTAL 20V: soplador, bordeadora, taladros y más, que podés comprar sin batería."],
+        ["¿Es pesado?", "No. Al no tener motor a nafta ni cable, se maneja cómodo con las dos manos, incluso con los brazos en alto."],
         ["¿Cuándo me llega?", "En AMBA, si comprás antes de las 12, te llega hoy antes de las 22 h. Al interior lo despachamos por Andreani. También podés retirarlo sin costo en nuestro depósito de Villa Maipú."],
         ["¿Tiene garantía?", "Sí. En el carrito podés sumar la Garantía Extendida de 24 meses: si falla por un defecto propio, te lo cambiamos sin complicaciones."]
       ],
@@ -52,6 +59,7 @@
 
   var script = document.currentScript;
   var BASE = (script && script.src.indexOf("/dist/") > -1 ? script.src.split("/dist/")[0] : "https://cdn.jsdelivr.net/gh/gogehub/ruma-web@main") + "/ficha/videos/";
+  var FOTOS = BASE.replace("/videos/", "/fotos/");
 
   var CSS =
     /* 1) primera pantalla en celular */
@@ -82,30 +90,48 @@
     ".rxf__snd{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;z-index:2}" +
     ".rxf__tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#d62222;margin-bottom:10px}" +
     ".rxf h2{font-family:Montserrat,sans-serif!important;font-weight:800!important;font-size:clamp(1.6rem,2.6vw,2.3rem)!important;line-height:1.1!important;color:#1a3465!important;margin:0 0 14px!important}" +
-    ".rxf p{font-size:16px;line-height:1.55;color:#333}" +
-    ".rxf ol{padding-left:22px;margin:16px 0}.rxf ol li{margin:7px 0;font-size:15.5px;line-height:1.45}" +
+    ".rxf p{font-size:17px;line-height:1.6;color:#222}" +
+    ".rxf ol{padding-left:22px;margin:16px 0}.rxf ol li{margin:8px 0;font-size:17px;line-height:1.5;color:#222}" +
     ".rxf__cierre{font-weight:700;margin:10px 0 18px}" +
-    ".rxf__cta{padding:13px 28px!important;font-weight:600!important}" +
-    ".rxf__sec{margin-top:44px}" +
-    ".rxf__sec h3{font-family:Montserrat,sans-serif!important;font-weight:800!important;font-size:1.45rem!important;color:#1a3465!important;margin:0 0 16px!important}" +
-    ".rxf__pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;padding:0!important;margin:0!important;counter-reset:p}" +
-    ".rxf__pasos li{counter-increment:p;border:1px solid #e6e8ec;padding:16px!important;margin:0!important;background:#fff}" +
-    ".rxf__pasos li:before{content:counter(p);display:flex;align-items:center;justify-content:center;width:30px;height:30px;background:#1a3465;color:#fff;font-weight:700;margin-bottom:10px}" +
-    ".rxf details{border-bottom:1px solid #e6e8ec}.rxf details:first-of-type{border-top:1px solid #e6e8ec}" +
-    ".rxf summary{list-style:none;cursor:pointer;padding:15px 34px 15px 0;font-weight:600;font-size:16px;position:relative}" +
+    ".rxf__cta{padding:14px 30px!important;font-weight:600!important;font-size:17px!important}" +
+    ".rxf__sec{margin-top:52px}" +
+    ".rxf__sec h3{font-family:Montserrat,sans-serif!important;font-weight:800!important;font-size:clamp(1.4rem,2.2vw,1.8rem)!important;color:#1a3465!important;margin:0 0 20px!important}" +
+    ".rx-ico{display:block;flex:none}" +
+    /* antes / después */
+    ".rxf__ad{display:grid;grid-template-columns:1fr 1fr;gap:12px}" +
+    ".rxf__ad figure{position:relative;margin:0}.rxf__ad img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}" +
+    ".rxf__ad figcaption{position:absolute;left:12px;top:12px;padding:6px 14px;font-weight:700;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:#1a3465}" +
+    ".rxf__ad figure:first-child figcaption{background:#555}" +
+    /* beneficios */
+    ".rxf__ben{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}" +
+    ".rxf__ben>div{background:#f4f6f9;padding:22px 20px}" +
+    ".rxf__ic{width:52px;height:52px;border-radius:50%;background:#1a3465;color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}" +
+    ".rxf__ben b{display:block;font-size:18px;color:#1a3465;margin-bottom:6px;line-height:1.25}" +
+    ".rxf__ben p{margin:0;font-size:16px;line-height:1.5}" +
+    /* cómo se usa */
+    ".rxf__pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}" +
+    ".rxf__paso{display:flex;gap:14px;align-items:flex-start;border:1px solid #dfe3ea;padding:20px}" +
+    ".rxf__paso .rxf__ic{margin:0;background:#fff;color:#1a3465;border:2px solid #1a3465}" +
+    ".rxf__paso small{display:block;font-size:13px;font-weight:700;color:#d62222;letter-spacing:1px;text-transform:uppercase}" +
+    ".rxf__paso b{display:block;font-size:18px;color:#1a3465;margin:2px 0 4px}" +
+    ".rxf__paso p{margin:0;font-size:16px;line-height:1.5}" +
+    /* preguntas */
+    ".rxf details{border-bottom:1px solid #dfe3ea}.rxf details:first-of-type{border-top:1px solid #dfe3ea}" +
+    ".rxf summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:600;font-size:17px;position:relative;color:#222}" +
     ".rxf summary::-webkit-details-marker{display:none}" +
-    ".rxf summary:after{content:'+';position:absolute;right:6px;top:10px;font-size:24px;font-weight:400;color:#1a3465}" +
-    ".rxf details[open] summary:after{content:'–'}" +
-    ".rxf details p{margin:0 0 16px;color:#444}" +
-    "@media(max-width:991.98px){.rxf__hero{grid-template-columns:1fr;gap:22px}.rxf__vids{gap:8px}.rxf__pasos{grid-template-columns:1fr 1fr}}" +
+    ".rxf summary .rx-ico{position:absolute;right:4px;top:50%;margin-top:-12px;color:#1a3465;transition:transform .2s}" +
+    ".rxf details[open] summary .rx-ico{transform:rotate(180deg)}" +
+    ".rxf details p{margin:0 0 18px}" +
+    "@media(max-width:991.98px){.rxf__hero{grid-template-columns:1fr;gap:22px}.rxf__vids{gap:8px}.rxf__ben{grid-template-columns:1fr 1fr;gap:10px}.rxf__ben>div{padding:16px 14px}.rxf__pasos{grid-template-columns:1fr;gap:10px}.rxf__ad{gap:8px}.rxf__ad figcaption{font-size:13px;padding:4px 10px;left:8px;top:8px}}" +
+    "@media(max-width:400px){.rxf__ben b{font-size:16px}.rxf__ben p{font-size:15px}}" +
     /* 4) completá tu compra */
     ".rxc{margin:16px 0 4px;padding:14px;border:2px solid #1a3465;background:#fff}" +
-    ".rxc__h{font-weight:800;font-size:16px;color:#1a3465;margin-bottom:2px}.rxc__nota{font-size:13px;color:#555;margin-bottom:10px}" +
+    ".rxc__h{font-weight:800;font-size:18px;color:#1a3465;margin-bottom:2px}.rxc__nota{font-size:15px;color:#444;margin-bottom:10px}" +
     ".rxc__i{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eee}" +
     ".rxc__i img{width:56px;height:56px;object-fit:cover;flex:none}" +
-    ".rxc__i .n{flex:1;min-width:0;font-size:13.5px;line-height:1.3}.rxc__i .n a{color:inherit;text-decoration:none;font-weight:600}" +
-    ".rxc__i .n b{display:block;font-size:14.5px;margin-top:2px}" +
-    ".rxc__i button{flex:none;font-size:13px!important;padding:7px 12px!important;white-space:nowrap}" +
+    ".rxc__i .n{flex:1;min-width:0;font-size:15px;line-height:1.35}.rxc__i .n a{color:inherit;text-decoration:none;font-weight:600}" +
+    ".rxc__i .n b{display:block;font-size:16px;margin-top:2px}" +
+    ".rxc__i button{flex:none;font-size:15px!important;padding:9px 14px!important;white-space:nowrap}" +
     ".rxc__i button.ok{background:#228E2A!important;border-color:#228E2A!important}";
 
   function money(n) { return "$" + Math.round(n).toLocaleString("es-AR"); }
@@ -232,7 +258,7 @@
       vids.slice(0, 3).forEach(function (n) { fila.appendChild(videoConSonido(n)); });
       hero.appendChild(fila);
       var t = el("div", "rxf__txt");
-      t.appendChild(txt(el("span", "rxf__tag"), "Miralo funcionar"));
+      t.appendChild(txt(el("span", "rxf__tag"), F.etiqueta || "Miralo funcionar"));
       t.appendChild(txt(el("h2"), F.titulo));
       if (F.texto) t.appendChild(txt(el("p"), F.texto));
       if (F.trae && F.trae.length) {
@@ -248,18 +274,43 @@
       hero.appendChild(t);
       s.appendChild(hero);
     }
+    var ic = function (n, t) { return window.RUMA_ICONO ? RUMA_ICONO(n, t || 26) : ""; };
+    if (F.antesDespues) {
+      var A = F.antesDespues, sa = el("div", "rxf__sec");
+      sa.appendChild(txt(el("h3"), A.titulo || "Antes y después"));
+      var g = el("div", "rxf__ad");
+      [["Antes", A.antes], ["Después", A.despues]].forEach(function (x) {
+        var f = el("figure", "", "<img loading='lazy' alt=''><figcaption></figcaption>");
+        f.querySelector("img").src = FOTOS + x[1] + ".webp"; f.querySelector("img").alt = x[0];
+        txt(f.querySelector("figcaption"), x[0]); g.appendChild(f);
+      });
+      sa.appendChild(g); s.appendChild(sa);
+    }
+    if (F.beneficios && F.beneficios.length) {
+      var sb = el("div", "rxf__sec rxf__ben");
+      F.beneficios.forEach(function (x) {
+        var c = el("div", "", "<span class='rxf__ic'>" + ic(x[0]) + "</span><b></b><p></p>");
+        txt(c.querySelector("b"), x[1]); txt(c.querySelector("p"), x[2]); sb.appendChild(c);
+      });
+      s.appendChild(sb);
+    }
     if (F.pasos && F.pasos.length) {
       var sp = el("div", "rxf__sec");
-      sp.appendChild(txt(el("h3"), "¿Cómo se usa?"));
-      var ul = el("ol", "rxf__pasos");
-      F.pasos.forEach(function (x) { ul.appendChild(txt(el("li"), x)); });
-      sp.appendChild(ul); s.appendChild(sp);
+      sp.appendChild(txt(el("h3"), "Cómo se usa"));
+      var ps = el("div", "rxf__pasos");
+      F.pasos.forEach(function (x, k) {
+        var c = el("div", "rxf__paso", "<span class='rxf__ic'>" + ic(x[0]) + "</span><div><small></small><b></b><p></p></div>");
+        txt(c.querySelector("small"), "Paso " + (k + 1)); txt(c.querySelector("b"), x[1]); txt(c.querySelector("p"), x[2]); ps.appendChild(c);
+      });
+      sp.appendChild(ps); s.appendChild(sp);
     }
     if (F.faq && F.faq.length) {
       var sf = el("div", "rxf__sec");
       sf.appendChild(txt(el("h3"), "Preguntas frecuentes"));
       F.faq.forEach(function (q) {
-        var d = el("details"); d.appendChild(txt(el("summary"), q[0])); d.appendChild(txt(el("p"), q[1])); sf.appendChild(d);
+        var d = el("details"), su = txt(el("summary"), q[0]);
+        su.insertAdjacentHTML("beforeend", ic("chevron-down", 24));
+        d.appendChild(su); d.appendChild(txt(el("p"), q[1])); sf.appendChild(d);
       });
       s.appendChild(sf);
     }

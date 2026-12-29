@@ -4,6 +4,7 @@ Cada módulo va aislado: si uno falla, los demás siguen funcionando.
 Uso: python3 build.py"""
 import os
 MODULOS = [
+    "iconos/iconos.js",
     "entrega/entrega.js",
     "aviso-stock/aviso-stock.js",
     "carrito/carrito.js",
