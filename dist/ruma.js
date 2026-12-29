@@ -257,12 +257,14 @@ try{
       ],
       completa: {
         titulo: "Completá tu compra",
-        nota: "Usan la misma batería de 20V que ya te llevás con este kit.",
+        nota: "Las herramientas TOTAL 20V sin batería funcionan con las baterías de este kit.",
         productos: [
-          "soplador-inalambrico-20v-velocidad-variable-total-tabli20028-sin-bateria",
           "bordeadora-inalambrica-20v-corte-30-cm-total-industrial-tgtli20018-sin-bateria",
+          "soplador-inalambrico-20v-velocidad-variable-total-tabli20028-sin-bateria",
           "tijera-de-podar-220-mm-total-industrial",
-          "kit-jardin-total-pistola-de-riego-regador-giratorio-y-tridente"
+          "pala-de-mano-para-jardin-total",
+          "tridente-de-mano-para-jardin-total",
+          "regador-oscilante-para-jardin-dyllu"
         ]
       }
     }
@@ -380,7 +382,7 @@ try{
 
   function completa(cfg, ancla) {
     Promise.all(cfg.productos.map(datosProducto)).then(function (ps) {
-      ps = ps.filter(Boolean);
+      ps = ps.filter(Boolean).slice(0, cfg.max || 4); // los que no tienen stock se saltean
       if (!ps.length) return;
       var box = el("div", "rxc");
       box.appendChild(txt(el("div", "rxc__h"), cfg.titulo || "Completá tu compra"));
